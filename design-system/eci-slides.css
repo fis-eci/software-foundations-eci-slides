@@ -564,6 +564,16 @@ body.slide {
 .uml .u-fk { font-size: 11.5px; font-weight: 700; } .uml .u-guard { fill: var(--a1); font-size: 11.5px; }
 .uml .u-life { stroke: rgba(235,235,245,.32); stroke-dasharray: 5 5; }
 .uml .u-pkg { fill: rgba(255,255,255,.02); }
+.uml .u-act { fill: var(--bg); stroke: rgba(235,235,245,.6); stroke-width: 1.1; }
+.uml .u-frag rect.u-gbg { fill: var(--bg); stroke: none; }
+.uml .u-note.u-red path { fill: rgba(248,113,113,.16); stroke: rgba(248,113,113,.75); }
+.uml .u-lpa { font-weight: 700; } .uml .u-aname { font-size: 12.5px; font-weight: 700; fill: var(--text); }
+.uml .u-tbl { font-family: var(--mono); font-size: 12.5px; font-variant-ligatures: none; } .uml .u-tname { font-weight: 700; }
+.uml .u-pk { stroke: #ff5a52; stroke-width: 1.5; } .uml .u-uk { stroke: #6aa8ff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.uml .u-fkl { stroke: #3fcf74 !important; }
+.uml .u-k1 .u-uc { fill: rgba(88,166,255,.2); } .uml .u-k2 .u-uc { fill: rgba(52,211,153,.17); } .uml .u-k3 .u-uc { fill: rgba(245,158,11,.18); }
+.uml .u-k4 .u-uc { fill: rgba(167,139,250,.2); } .uml .u-k5 .u-uc { fill: rgba(248,113,113,.2); }
+.uml .u-k1 .u-tblbox { fill: rgba(88,166,255,.12); } .uml .u-k2 .u-tblbox { fill: rgba(52,211,153,.10); } .uml .u-k3 .u-tblbox { fill: rgba(245,158,11,.11); }
 
 /* ---------- 22. Active-learning pauses ---------- */
 .pause-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
