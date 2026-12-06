@@ -182,22 +182,20 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
 <span class="f">▾ 📦 presentation</span>
     <span class="d">◇ Class Diagram</span>              <span class="c">BatallaNavalGUI</span>
 <span class="f">▾ 📦 domain</span>
-    <span class="d">◇ Class Diagram</span>              <span class="c">una vista por versión</span>
-    <span class="f">▾ 📦 Sequence Diagrams</span>
-        <span class="d">◇ Flota.numeroMaquinas</span>
-        <span class="d">◇ Flota.suficientesMarinos</span>
-        <span class="d">◇ Flota.alias</span>
-        <span class="d">◇ Flota.disponibilidadEnPortaaviones</span>
-        <span class="d">◇ Flota.muevase</span>
-        <span class="d">◇ Flota.seranDestruidas</span>
-        <span class="d">◇ Flota.esBuenAtaque</span>
-        <span class="d">◇ Flota.enAire</span>
-        <span class="d">◇ Flota.problemaEnAire</span></pre></div>
+    <span class="d">◇ Class Diagram</span>              <span class="c">versión actual</span>
+    <span class="d">◇ Flota.numeroMaquinas</span>       <span class="c">un Sequence Diagram</span>
+    <span class="d">◇ Flota.suficientesMarinos</span>   <span class="c">por método nuevo</span>
+    <span class="d">◇ Flota.alias · Flota.muevase · …</span>
+    <span class="d">◇ Barco.esta · Flota.enAire · …</span>
+<span class="f">▾ 📦 versiones</span>                  <span class="c">historia del diseño</span>
+    <span class="f">▸ 📦 v1</span>  <span class="d">◇ Class Diagram · ◇ Memory Map</span>
+    <span class="f">▸ 📦 v2 · v3</span>  <span class="d">◇ Class Diagram</span>
+<span class="f">▸ 📦 Types</span>                       <span class="c">java.lang · java.util · javax.swing</span></pre></div>
     <div class="col" data-stagger style="gap:12px">
       <div class="card tight k1"><b>Paquetes = paquetes Java</b><p class="small">Los nombres <code>presentation</code> y <code>domain</code> coinciden con el código.</p></div>
       <div class="card tight k2"><b>Un diagrama de secuencia por método</b><p class="small">Nombrado <code>Clase.metodo</code>; usa las operaciones que ya existen en el diagrama de clases.</p></div>
       <div class="card tight k3"><b>Clases sincronizadas con el código</b><p class="small">Cada atributo y método nuevo aparece primero en el diagrama.</p></div>
-      <div class="card tight" style="--c:#f472b6"><b>Memoria como diagrama de objetos</b><p class="small">El mapa de memoria del ciclo 1 se dibuja con objetos y enlaces.</p></div>
+      <div class="card tight" style="--c:#f472b6"><b>Versiones y tipos aparte</b><p class="small">Cada versión anterior vive en <code>versiones</code> (con su mapa de memoria); las clases de Java, en <code>Types</code>.</p></div>
     </div>
   </div>
 </main>

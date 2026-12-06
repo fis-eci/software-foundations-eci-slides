@@ -1087,23 +1087,23 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
   <div class="head"><span class="kicker rv">Entrega · requisito de cada ciclo</span><h1 class="h1" data-split>Esquema del proyecto <span class="grad">Astah</span></h1></div>
   <div class="grid fill gap-l" style="grid-template-columns:1.25fr 1fr">
     <div class="code rv-z"><div class="code-bar"><i class="fas fa-folder-tree" style="margin-right:6px"></i>EmpresaComercializadora.asta<span class="lang">Astah</span></div>
-<pre class="tree"><span class="f">▾ 📦 01 Diseño conceptual</span>
-  <span class="f">▾ 📦 General</span>
-      <span class="d">◇ Conceptos</span>             <span class="c">diagrama de clases</span>
-      <span class="d">◇ Consultas gerenciales</span>  <span class="c">historias de usuario</span>
-  <span class="f">▾ 📦 Extendido · Ciclo 1 Ventas</span>
-      <span class="d">◇ Conceptos</span>             <span class="c">diagrama de clases</span>
-      <span class="d">◇ Funciones</span>             <span class="c">casos de uso</span>
-      <span class="d">◇ Consultas operativas</span>  <span class="c">historias de usuario</span>
-<span class="f">▾ 📦 02 Diseño lógico</span>
-      <span class="d">◇ Modelo Mini</span>           <span class="c">diagrama de clases</span>
-<span class="f">▾ 📦 03 Diseño físico</span>
-      <span class="d">◇ Datos</span>                 <span class="c">tablas y restricciones</span>
-      <span class="d">◇ Componentes</span>           <span class="c">paquetes PC_</span>
-      <span class="d">◇ Actores</span>               <span class="c">paquetes PA_ y roles</span></pre></div>
+<pre class="tree"><span class="f">▾ ◈ 0. General</span>
+    <span class="d">◇ Conceptos</span>              <span class="c">diagrama de clases</span>
+    <span class="d">◇ ConsultasGerenciales</span>   <span class="c">historias de usuario</span>
+<span class="f">▾ ◈ 1. Ciclo Ventas</span>
+  <span class="f">▾ ◈ 1. Conceptual</span>
+      <span class="d">◇ Conceptos</span>            <span class="c">diagrama de clases</span>
+      <span class="d">◇ Funciones</span>            <span class="c">casos de uso</span>
+      <span class="d">◇ ConsultasOperativas</span>  <span class="c">historias de usuario</span>
+  <span class="f">▾ ◈ 2. Logico</span>
+      <span class="d">◇ Modelo Mini</span>          <span class="c">diagrama de clases</span>
+  <span class="f">▾ ◈ 3. Fisico</span>
+      <span class="d">◇ Datos · Componentes</span>  <span class="c">tablas, PC_ y PA_</span>
+<span class="f">▸ 📦 Actores · Casos de uso · Conceptos · Tipos</span>
+<span class="f">▾ 📦 xSQL</span>  <span class="c">Paquetes · Tablas · Tipos</span></pre></div>
     <div class="col" data-stagger style="gap:9px">
-      <div class="card tight k1"><b>Un paquete por nivel de diseño</b><p class="small">Conceptual, lógico y físico separados; dentro del conceptual, general y extendido por ciclo.</p></div>
-      <div class="card tight k2"><b>Un diagrama por artefacto</b><p class="small">Los nombres de los diagramas coinciden con los de la metodología.</p></div>
+      <div class="card tight k1"><b>Modelos (◈) para los diagramas</b><p class="small"><code>0. General</code> y, por ciclo, <code>1. Conceptual</code>, <code>2. Logico</code> y <code>3. Fisico</code>.</p></div>
+      <div class="card tight k2"><b>Paquetes (📦) para los elementos</b><p class="small">Actores, casos de uso, conceptos y tipos en su paquete; tablas, paquetes PL/SQL y tipos SQL en <code>xSQL</code>.</p></div>
       <div class="card tight k3"><b>Colores por gran concepto</b><p class="small">Clientes, Bienes y Facturas conservan su color en todos los diagramas.</p></div>
     </div>
   </div>
@@ -1477,7 +1477,7 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
     <div class="col" style="gap:12px">
       <div class="card tight k1 rv"><b>Solo nombres y relaciones</b><p class="small">El diseño general identifica los grandes conceptos (GC) y cómo se relacionan; los atributos llegan en el diseño extendido.</p></div>
       <div class="card tight k3 rv"><b>Agrupados por área de negocio</b><p class="small">Ventas (Clientes, Facturas), Bienes compartidos y Compras (Proveedores, Compras).</p></div>
-      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">Crea el paquete <b>01 Diseño conceptual › General</b> y dibuja este diagrama de clases en Astah.</p></div>
+      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">Crea el modelo <b>0. General</b> y dibuja en él este diagrama <b>Conceptos</b>; las clases van al paquete <b>Conceptos</b>.</p></div>
     </div>
   </div>
 </main>
@@ -2832,7 +2832,7 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
 <span class="k">ALTER TABLE</span> Bienes <span class="k">ADD CONSTRAINT</span> <span class="f">CK_BIENES_PRECIO</span>
   <span class="k">CHECK</span>(precioVenta &gt; <span class="n">0</span> <span class="k">AND</span> <span class="f">MOD</span>(precioVenta, <span class="n">1</span>) <span class="k">IN</span> (<span class="n">0</span>, <span class="n">0.25</span>, <span class="n">0.5</span>));</pre></div>
       <div class="note tip rv" style="padding:10px 14px"><i class="fas fa-key"></i><p class="small">Nombra las restricciones con prefijo: <code>PK_</code>, <code>UK_</code>, <code>FK_</code>, <code>CK_</code>. El script completo de las 9 tablas está en la wiki.</p></div>
-      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">En <b>03 Diseño físico › Datos</b> documenta tablas y restricciones del GC que asigne tu profesor.</p></div>
+      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">En <b>1. Ciclo Ventas › 3. Fisico › Datos</b> documenta tablas y restricciones del GC que asigne tu profesor.</p></div>
     </div>
   </div>
 </main>
@@ -3424,7 +3424,7 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
     <div class="card kok rv" style="padding:20px;gap:12px">
       <span class="card-s">Antes de entregar tu archivo .asta</span>
       <ul class="list chk" data-stagger style="--c:var(--ok);gap:9px">
-        <li><i class="fas fa-square-check"></i><span>Paquetes 01 conceptual (general y extendido), 02 lógico y 03 físico.</span></li>
+        <li><i class="fas fa-square-check"></i><span>Modelos 0. General y 1. Ciclo Ventas (1. Conceptual, 2. Logico, 3. Fisico); elementos en sus paquetes y xSQL.</span></li>
         <li><i class="fas fa-square-check"></i><span>Conceptos con tipos, estereotipos «I» «U», derivados y multiplicidades.</span></li>
         <li><i class="fas fa-square-check"></i><span>Funciones con todos los actores; consultas como historias de usuario.</span></li>
         <li><i class="fas fa-square-check"></i><span>Modelo Mini con PK, UK y FK, coloreado por gran concepto.</span></li>

@@ -203,7 +203,7 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
 <span class="k">ALTER TABLE</span> Bienes <span class="k">ADD CONSTRAINT</span> <span class="f">CK_BIENES_PRECIO</span>
   <span class="k">CHECK</span>(precioVenta &gt; <span class="n">0</span> <span class="k">AND</span> <span class="f">MOD</span>(precioVenta, <span class="n">1</span>) <span class="k">IN</span> (<span class="n">0</span>, <span class="n">0.25</span>, <span class="n">0.5</span>));</pre></div>
       <div class="note tip rv" style="padding:10px 14px"><i class="fas fa-key"></i><p class="small">Nombra las restricciones con prefijo: <code>PK_</code>, <code>UK_</code>, <code>FK_</code>, <code>CK_</code>. El script completo de las 9 tablas está en la wiki.</p></div>
-      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">En <b>03 Diseño físico › Datos</b> documenta tablas y restricciones del GC que asigne tu profesor.</p></div>
+      <div class="note rv" style="--c:#34d399;padding:11px 16px"><span class="pause-chip repro"><i class="fas fa-play"></i>Reproduce en Astah</span><p style="font-size:14.5px">En <b>1. Ciclo Ventas › 3. Fisico › Datos</b> documenta tablas y restricciones del GC que asigne tu profesor.</p></div>
     </div>
   </div>
 </main>

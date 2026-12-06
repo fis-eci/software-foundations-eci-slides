@@ -178,23 +178,23 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
   <div class="head"><span class="kicker rv">Entrega · requisito de cada ciclo</span><h1 class="h1" data-split>Esquema del proyecto <span class="grad">Astah</span></h1></div>
   <div class="grid fill gap-l" style="grid-template-columns:1.25fr 1fr">
     <div class="code rv-z"><div class="code-bar"><i class="fas fa-folder-tree" style="margin-right:6px"></i>EmpresaComercializadora.asta<span class="lang">Astah</span></div>
-<pre class="tree"><span class="f">▾ 📦 01 Diseño conceptual</span>
-  <span class="f">▾ 📦 General</span>
-      <span class="d">◇ Conceptos</span>             <span class="c">diagrama de clases</span>
-      <span class="d">◇ Consultas gerenciales</span>  <span class="c">historias de usuario</span>
-  <span class="f">▾ 📦 Extendido · Ciclo 1 Ventas</span>
-      <span class="d">◇ Conceptos</span>             <span class="c">diagrama de clases</span>
-      <span class="d">◇ Funciones</span>             <span class="c">casos de uso</span>
-      <span class="d">◇ Consultas operativas</span>  <span class="c">historias de usuario</span>
-<span class="f">▾ 📦 02 Diseño lógico</span>
-      <span class="d">◇ Modelo Mini</span>           <span class="c">diagrama de clases</span>
-<span class="f">▾ 📦 03 Diseño físico</span>
-      <span class="d">◇ Datos</span>                 <span class="c">tablas y restricciones</span>
-      <span class="d">◇ Componentes</span>           <span class="c">paquetes PC_</span>
-      <span class="d">◇ Actores</span>               <span class="c">paquetes PA_ y roles</span></pre></div>
+<pre class="tree"><span class="f">▾ ◈ 0. General</span>
+    <span class="d">◇ Conceptos</span>              <span class="c">diagrama de clases</span>
+    <span class="d">◇ ConsultasGerenciales</span>   <span class="c">historias de usuario</span>
+<span class="f">▾ ◈ 1. Ciclo Ventas</span>
+  <span class="f">▾ ◈ 1. Conceptual</span>
+      <span class="d">◇ Conceptos</span>            <span class="c">diagrama de clases</span>
+      <span class="d">◇ Funciones</span>            <span class="c">casos de uso</span>
+      <span class="d">◇ ConsultasOperativas</span>  <span class="c">historias de usuario</span>
+  <span class="f">▾ ◈ 2. Logico</span>
+      <span class="d">◇ Modelo Mini</span>          <span class="c">diagrama de clases</span>
+  <span class="f">▾ ◈ 3. Fisico</span>
+      <span class="d">◇ Datos · Componentes</span>  <span class="c">tablas, PC_ y PA_</span>
+<span class="f">▸ 📦 Actores · Casos de uso · Conceptos · Tipos</span>
+<span class="f">▾ 📦 xSQL</span>  <span class="c">Paquetes · Tablas · Tipos</span></pre></div>
     <div class="col" data-stagger style="gap:9px">
-      <div class="card tight k1"><b>Un paquete por nivel de diseño</b><p class="small">Conceptual, lógico y físico separados; dentro del conceptual, general y extendido por ciclo.</p></div>
-      <div class="card tight k2"><b>Un diagrama por artefacto</b><p class="small">Los nombres de los diagramas coinciden con los de la metodología.</p></div>
+      <div class="card tight k1"><b>Modelos (◈) para los diagramas</b><p class="small"><code>0. General</code> y, por ciclo, <code>1. Conceptual</code>, <code>2. Logico</code> y <code>3. Fisico</code>.</p></div>
+      <div class="card tight k2"><b>Paquetes (📦) para los elementos</b><p class="small">Actores, casos de uso, conceptos y tipos en su paquete; tablas, paquetes PL/SQL y tipos SQL en <code>xSQL</code>.</p></div>
       <div class="card tight k3"><b>Colores por gran concepto</b><p class="small">Clientes, Bienes y Facturas conservan su color en todos los diagramas.</p></div>
     </div>
   </div>
