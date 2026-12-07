@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/Licencia-Apache%202.0-blue.svg)](./LICENSE)
 [![HTML](https://img.shields.io/badge/Tecnología-HTML%20%2B%20CSS-orange.svg)](.)
-[![Slides](https://img.shields.io/badge/Diapositivas-133%20slides-blue.svg)](.)
+[![Slides](https://img.shields.io/badge/Diapositivas-159%20slides-blue.svg)](.)
 [![Institución](https://img.shields.io/badge/ECI-Julio%20Garavito-red.svg)](https://www.escuelaing.edu.co)
 
 <br/>
@@ -30,7 +30,7 @@
 
 ## 🗂️ Presentaciones Disponibles
 
-Este repositorio genera **9 presentaciones de una sola página** (archivos `.html` auto-contenidos), una por cada tema:
+Este repositorio genera **10 presentaciones de una sola página** (archivos `.html` auto-contenidos), una por cada tema:
 
 | # | Archivo | Tema | Slides | Cursos |
 |---|---------|------|:------:|--------|
@@ -43,6 +43,7 @@ Este repositorio genera **9 presentaciones de una sola página** (archivos `.htm
 | 7 | [`DisenoMYSD-presentation.html`](./DisenoMYSD-presentation.html) | Diseño con Astah · Empresa comercializadora | 17 | MYSD |
 | 8 | [`DisenoDOPO-presentation.html`](./DisenoDOPO-presentation.html) | Diseño con Astah · Batalla N | 22 | DOPO |
 | 9 | [`HistoriaJava-presentation.html`](./HistoriaJava-presentation.html) | Historia y Ecosistema Java | 19 | DOPO |
+| 10 | [`POO-presentation.html`](./POO-presentation.html) | Paradigma Orientado a Objetos | 26 | DOPO |
 
 ### 🎨 Sistema de diseño
 
@@ -59,6 +60,7 @@ Todas las diapositivas comparten un único sistema de diseño (`design-system/`)
 | Diseño MYSD | `#04090f` | `#2dd4bf` turquesa | `#60a5fa` azul | `#f59e0b` ámbar |
 | Diseño DOPO | `#07060f` | `#a78bfa` violeta | `#f472b6` rosa | `#34d399` verde |
 | Historia Java | `#0b0807` (Espresso) | `#f89820` naranja Java | `#5b9bd5` azul Java | `#e0b27a` crema |
+| POO | `#050b0a` | `#34d399` esmeralda | `#818cf8` índigo | `#fbbf24` ámbar |
 
 En los mazos de análisis, cada herramienta tiene un color fijo: SonarLint `#4f9dff`, PMD `#ff9f43`, JaCoCo `#34d399` y PIT `#f87171`.
 
@@ -82,6 +84,7 @@ Accede directamente desde el navegador mediante **GitHub Pages**:
 | Diseño con Astah · MYSD | 🔗 [DisenoMYSD-presentation.html](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html) |
 | Diseño con Astah · DOPO | 🔗 [DisenoDOPO-presentation.html](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html) |
 | Historia y Ecosistema Java | 🔗 [HistoriaJava-presentation.html](https://fis-eci.github.io/software-foundations-eci-slides/HistoriaJava-presentation.html) |
+| Paradigma Orientado a Objetos | 🔗 [POO-presentation.html](https://fis-eci.github.io/software-foundations-eci-slides/POO-presentation.html) |
 
 ### Opción B — Abrir localmente
 
@@ -98,7 +101,7 @@ Si modificas alguna diapositiva o el sistema de diseño, ejecuta el script de co
 python build_presentations.py
 ```
 
-Esto incrusta el sistema de diseño en cada diapositiva y produce los nueve archivos `*-presentation.html` listos para presentar. Con `python build_presentations.py --sync` solo se actualizan las diapositivas.
+Esto incrusta el sistema de diseño en cada diapositiva y produce los diez archivos `*-presentation.html` listos para presentar. Con `python build_presentations.py --sync` solo se actualizan las diapositivas.
 
 ### ⌨️ Atajos de teclado
 
@@ -154,7 +157,8 @@ software-foundations-eci-slides/
 ├── 📁 Diseno Astah - MYSD/                 # Fuentes: 17 diapositivas de Diseño con Astah (MYSD)
 ├── 📁 Diseno Astah - DOPO/                 # Fuentes: 22 diapositivas de Diseño con Astah (DOPO)
 ├── 📁 Historia Java - DOPO/                # Fuentes: 19 diapositivas de Historia y Ecosistema Java (DOPO)
-├── 📐 diagrams/                            # Diagramas UML: specs.py (fuente) → out/*.svg
+├── 📁 POO - DOPO/                          # Fuentes: 26 diapositivas de Paradigma Orientado a Objetos (DOPO)
+├── 📐 diagrams/                            # Diagramas UML (Unidades 5 y 7): specs.py (fuente) → out/*.svg
 │
 ├── 🎨 design-system/                        # Fuente única del diseño
 │   ├── eci-slides.css                       # Tokens, componentes, temas por mazo y animaciones

@@ -111,6 +111,15 @@ DECKS = [
         "theme":   "java",
         "courses": ["DOPO"],
     },
+    {
+        "folder":  "POO - DOPO",
+        "count":   26,
+        "output":  "POO-presentation.html",
+        "title":   "Paradigma Orientado a Objetos — DOPO",
+        "short":   "Paradigma Orientado a Objetos",
+        "theme":   "poo",
+        "courses": ["DOPO"],
+    },
 ]
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Inter:wght@300..900'
@@ -476,7 +485,7 @@ SHELL = '''<!DOCTYPE html>
 ACCENTS = {
     'cvs': '#58a6ff', 'oracle': '#00d4ff', 'postgres': '#4fc3f7',
     'junit': '#f89820', 'eclipse': '#f89820', 'vscode': '#2f9bff',
-    'dmysd': '#2dd4bf', 'ddopo': '#a78bfa', 'java': '#f89820',
+    'dmysd': '#2dd4bf', 'ddopo': '#a78bfa', 'java': '#f89820', 'poo': '#34d399',
 }
 
 

@@ -1,5 +1,5 @@
 """
-specs.py — every diagram of Unidad 5 (Diseño con Astah).
+specs.py — every diagram of Unidad 5 (Diseño con Astah) and Unidad 7 (POO).
 
     python diagrams/specs.py                 # writes diagrams/out/*.svg
     python diagrams/specs.py --wiki <dir>    # also copies light SVGs to the wiki
@@ -728,6 +728,140 @@ def dopo_secuencias():
         lpa='L,P,A\nP SIN_TABLERO  (de enAire)', title='Flota.problemaEnAire()'))
 
 
+# ===========================================================================
+# Unidad 7 · Paradigma Orientado a Objetos (POO)
+# ===========================================================================
+
+def tree(d, parent, children, kind='gen', gap=46):
+    """Children below `parent`, joined by orthogonal edges that meet in one arrowhead."""
+    P = d.nodes[parent]
+    px, pb = P[0] + P[2] / 2, P[1] + P[3]
+    top = min(d.nodes[c][1] for c in children)
+    mid = pb + (top - pb) / 2
+    for c in children:
+        C = d.nodes[c]
+        cx = C[0] + C[2] / 2
+        d.edge(c, parent, kind=kind, via=[(cx, mid), (px, mid)] if abs(cx - px) > 1 else (),
+               da=(cx - (C[0] + C[2] / 2), 0))
+
+
+def poo_relaciones():
+    """The six relations between classes, one per cell, each with its Java keyword."""
+    d = reg(Diagram('poo-relaciones', 1140, 560, 'Relaciones entre clases'))
+    W = 255
+    cells = [
+        ('Generalización (herencia)', 'Un Circulo ES UNA Figura · extends'),
+        ('Realización', 'NotificacionEmail cumple el contrato · implements'),
+        ('Asociación', 'Un Estudiante conoce su Curso · atributo'),
+        ('Agregación', 'El Equipo reúne Jugadores que existen sin él'),
+        ('Composición', 'Las líneas nacen y mueren con su Pedido'),
+        ('Dependencia', 'Reporte usa una Impresora solo en un método'),
+    ]
+    xs, ys = [30, 405, 780], [24, 300]
+    for i, (t, sub) in enumerate(cells):
+        x, y = xs[i % 3], ys[i // 3]
+        d.text(x, y + 14, t, cls='u-label u-tname')
+        d.text(x, y + 32, sub, cls='u-role')
+    X = [x + 60 for x in xs]
+    T, B = [y + 52 for y in ys], [y + 172 for y in ys]
+    d.cls('Figura', X[0], T[0], italic=True, w=W, attrs=['# nombre : String'], ops=['^+ area() : double'])
+    d.cls('Circulo', X[0], B[0], w=W, attrs=['- radio : double'], ops=['+ area() : double'])
+    d.edge('Circulo', 'Figura', kind='gen')
+    d.cls('Notificacion', X[1], T[0], stereo='interface', w=W, compact=True, ops=['+ enviar(msg : String) : void'])
+    d.cls('NotificacionEmail', X[1], B[0], w=W, compact=True, ops=['+ enviar(msg : String) : void'])
+    d.edge('NotificacionEmail', 'Notificacion', kind='real')
+    d.cls('Estudiante', X[2], T[0], w=W, attrs=['- curso : Curso'], compact=True)
+    d.cls('Curso', X[2], B[0], w=W, attrs=['- nombre : String'], compact=True)
+    d.edge('Estudiante', 'Curso', kind='nav', rb='curso', mb='1')
+    d.cls('Equipo', X[0], T[1], w=W, attrs=['- jugadores : List<Jugador>'], compact=True)
+    d.cls('Jugador', X[0], B[1], w=W, attrs=['- nombre : String'], compact=True)
+    d.edge('Equipo', 'Jugador', kind='agg', rb='jugadores', mb='0..*')
+    d.cls('Pedido', X[1], T[1] + 0, w=W, attrs=['- lineas : List<LineaPedido>'], compact=True)
+    d.cls('LineaPedido', X[1], B[1] + 0, w=W, attrs=['- cantidad : int'], compact=True)
+    d.edge('Pedido', 'LineaPedido', kind='comp', rb='lineas', mb='1..*')
+    d.cls('Reporte', X[2], T[1], w=W, compact=True, ops=['+ imprimir(i : Impresora) : void'])
+    d.cls('Impresora', X[2], B[1], w=W, compact=True, ops=['+ imprimir(texto : String) : void'])
+    d.edge('Reporte', 'Impresora', kind='dep', label='«use»', loff=(34, 4))
+
+
+def poo_figuras():
+    """Abstraction, inheritance and polymorphism: abstract Figura and three subclasses."""
+    d = reg(Diagram('poo-figuras', 940, 400, 'Abstracción, herencia y polimorfismo'))
+    d.cls('Figura', 330, 20, italic=True, attrs=['# nombre : String'], ops=[
+        '+ Figura(nombre : String)', '^+ area() : double', '+ describir() : String'], tone='k1')
+    d.cls('Circulo', 20, 250, attrs=['- radio : double'], ops=['+ Circulo(radio : double)', '+ area() : double'], tone='k2')
+    d.cls('Rectangulo', 320, 250, attrs=['- base : double', '- altura : double'],
+          ops=['+ Rectangulo(base : double, altura : double)', '+ area() : double'], tone='k2')
+    d.cls('Triangulo', 700, 250, attrs=['- base : double', '- altura : double'],
+          ops=['+ Triangulo(base : double, altura : double)', '+ area() : double'], tone='k2')
+    tree(d, 'Figura', ['Circulo', 'Rectangulo', 'Triangulo'])
+    d.note(640, 40, 'Figura es abstracta (cursiva):\nno se instancia; cada subclase\nimplementa area() a su manera.')
+
+
+def poo_strategy():
+    """Strategy: the notification channel is chosen at run time."""
+    d = reg(Diagram('poo-strategy', 1000, 400, 'Patrón Strategy · canales de notificación'))
+    d.cls('Notificador', 20, 40, tone='k1', attrs=['- canal : Notificacion'], ops=[
+        '+ Notificador(canal : Notificacion)', '+ cambiarCanal(canal : Notificacion) : void',
+        '+ avisar(mensaje : String) : void'])
+    d.cls('Notificacion', 560, 64, stereo='interface', tone='k4', compact=True,
+          ops=['+ enviar(mensaje : String) : void'])
+    d.cls('NotificacionEmail', 400, 260, tone='k2', compact=True, ops=['+ enviar(mensaje : String) : void'])
+    d.cls('NotificacionSms', 700, 260, tone='k2', compact=True, ops=['+ enviar(mensaje : String) : void'])
+    tree(d, 'Notificacion', ['NotificacionEmail', 'NotificacionSms'], kind='real')
+    d.edge('Notificador', 'Notificacion', kind='nav', rb='canal', mb='1')
+    d.note(20, 250, 'avisar(m) delega en canal.enviar(m):\nel algoritmo se elige en tiempo de\nejecución sin cambiar Notificador.')
+
+
+def poo_observer():
+    """Observer: the news channel notifies every subscriber."""
+    d = reg(Diagram('poo-observer', 1000, 420, 'Patrón Observer · canal de noticias'))
+    d.cls('CanalNoticias', 20, 40, tone='k1', attrs=['- suscriptores : List<Suscriptor>'], ops=[
+        '+ suscribir(s : Suscriptor) : void', '+ desuscribir(s : Suscriptor) : void',
+        '+ publicar(noticia : String) : void'])
+    d.cls('Suscriptor', 600, 64, stereo='interface', tone='k4', compact=True,
+          ops=['+ actualizar(noticia : String) : void'])
+    d.cls('SuscriptorCorreo', 380, 270, tone='k2', compact=True, ops=['+ actualizar(noticia : String) : void'])
+    d.cls('PanelNoticias', 720, 270, tone='k2', compact=True, ops=['+ actualizar(noticia : String) : void'])
+    tree(d, 'Suscriptor', ['SuscriptorCorreo', 'PanelNoticias'], kind='real')
+    d.edge('CanalNoticias', 'Suscriptor', kind='agg', rb='suscriptores', mb='0..*')
+    d.note(20, 260, 'publicar(n) recorre la lista y llama\ns.actualizar(n) en cada suscriptor:\nel canal no conoce las clases concretas.')
+
+
+def poo_dip():
+    """Dependency inversion: before (concrete dependency) and after (abstraction)."""
+    d = reg(Diagram('poo-dip', 1260, 380, 'Principio de inversión de dependencias (DIP)'))
+    d.text(20, 24, 'Antes: el servicio depende de una clase concreta', cls='u-label u-tname')
+    d.cls('ServicioMatriculas', 20, 60, tone='k1', compact=True, ops=['+ matricular(e : Estudiante) : void'])
+    d.cls('RepositorioPostgres', 34, 250, tone='k5', compact=True, ops=['+ guardar(m : Matricula) : void'])
+    d.edge('ServicioMatriculas', 'RepositorioPostgres', kind='nav', rb='repositorio', mb='1')
+    d.text(450, 24, 'Después: ambos dependen de una abstracción', cls='u-label u-tname')
+    d.cls('ServicioMatriculas2', 450, 60, name='ServicioMatriculas', tone='k1', compact=True,
+          ops=['+ matricular(e : Estudiante) : void'])
+    d.cls('RepositorioMatriculas', 860, 53, stereo='interface', tone='k4', compact=True,
+          ops=['+ guardar(m : Matricula) : void'])
+    d.cls('RepositorioPostgres2', 700, 260, name='RepositorioPostgres', tone='k2', compact=True,
+          ops=['+ guardar(m : Matricula) : void'])
+    d.cls('RepositorioEnMemoria', 990, 260, tone='k2', compact=True, ops=['+ guardar(m : Matricula) : void'])
+    d.edge('ServicioMatriculas2', 'RepositorioMatriculas', kind='nav', rb='repositorio', mb='1')
+    tree(d, 'RepositorioMatriculas', ['RepositorioPostgres2', 'RepositorioEnMemoria'], kind='real')
+
+
+def poo_capas():
+    """Layered architecture: presentation → domain → persistence (as in Unit 5's packages)."""
+    d = reg(Diagram('poo-capas', 1040, 250, 'Arquitectura por capas'))
+    rows = [('presentacion', 'presentación', 'k4', ['VentanaMatricula', 'PanelCursos']),
+            ('dominio', 'dominio', 'k1', ['Estudiante', 'Curso', 'ServicioMatriculas']),
+            ('persistencia', 'persistencia', 'k2', ['RepositorioMatriculas', 'RepositorioPostgres'])]
+    for i, (k, name, tone, items) in enumerate(rows):
+        x = 20 + i * 350
+        d.package(k, x, 40, 300, 150, name, tone=tone,
+                  body=''.join('<text class="u-mem" x="%d" y="%d">%s</text>' % (x + 24, 100 + j * 28, t)
+                               for j, t in enumerate(items)))
+    d.edge('presentacion', 'dominio', kind='dep', label='«use»')
+    d.edge('dominio', 'persistencia', kind='dep', label='«use»')
+
+
 def build_all():
     mysd_general()
     mysd_consultas()
@@ -746,6 +880,12 @@ def build_all():
     dopo_casos_uso()
     dopo_memoria()
     dopo_secuencias()
+    poo_relaciones()
+    poo_figuras()
+    poo_strategy()
+    poo_observer()
+    poo_dip()
+    poo_capas()
 
 
 if __name__ == '__main__':

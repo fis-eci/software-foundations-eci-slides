@@ -27,16 +27,19 @@ def esc(s):
 
 
 def text_w(s, fs, w=MONO_W):
-    return len(s.lstrip('*_')) * fs * w
+    return len(s.lstrip('*_^')) * fs * w
 
 
 def member(s, x, y):
-    """Member line. Prefixes: '*' new in this version (highlighted), '_' static (underlined)."""
+    """Member line. Prefixes: '*' new in this version (highlighted), '_' static (underlined),
+    '^' abstract (italic)."""
     new = '*' in s[:2]
     static = '_' in s[:2]
-    body = s.lstrip('*_')
-    return '<text class="u-mem%s" x="%.1f" y="%.1f" xml:space="preserve"%s>%s</text>' % (
-        ' u-new' if new else '', x, y, ' text-decoration="underline"' if static else '', esc(body))
+    abstract = '^' in s[:2]
+    body = s.lstrip('*_^')
+    return '<text class="u-mem%s" x="%.1f" y="%.1f" xml:space="preserve"%s%s>%s</text>' % (
+        ' u-new' if new else '', x, y, ' text-decoration="underline"' if static else '',
+        ' font-style="italic"' if abstract else '', esc(body))
 
 
 # ---------------------------------------------------------------------------
@@ -233,7 +236,8 @@ class Diagram:
     def edge(self, a, b, kind='assoc', ra='', ma='', rb='', mb='', label='', arrow='',
              via=(), da=(0, 0), db=(0, 0), lpos=.5, loff=(0, -8), aclass=None, flip=False):
         """kind: assoc | nav (open arrow at b) | comp (diamond at a) | agg | gen (triangle at b)
-                 | dep (dashed, open arrow at b) | link (object link) | fk (table reference)"""
+                 | real (dashed, triangle at b) | dep (dashed, open arrow at b) | link (object link)
+                 | fk (table reference)"""
         A, B = self.nodes[a], self.nodes[b]
         ca = (A[0] + A[2] / 2 + da[0], A[1] + A[3] / 2 + da[1])
         cb = (B[0] + B[2] / 2 + db[0], B[1] + B[3] / 2 + db[1])
@@ -259,7 +263,7 @@ class Diagram:
             out.append(self._open_arrow(pb, ub))
         if kind == 'fkg':
             out.append(self._open_arrow(pb, ub).replace('class="u-edge"', 'class="u-edge u-fkl"'))
-        if kind == 'gen':
+        if kind in ('gen', 'real'):
             out.append(self._triangle(pb, ub))
         if kind in ('comp', 'agg'):
             out.append(self._diamond(pa, unit(pts[0], pts[1]), filled=(kind == 'comp')))

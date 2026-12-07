@@ -12,7 +12,7 @@ Companion repository: [fis-eci/software-foundations-eci](https://github.com/fis-
 
 ## Repository Structure
 
-Nine slide decks, each in its own folder, with one built presentation per deck in the repo root:
+Ten slide decks, each in its own folder, with one built presentation per deck in the repo root:
 
 - `CVS - MYSD & DOPO/` — 16 slides on Version Control Systems (Git/GitHub) → `CVS-presentation.html`
 - `Pruebas Unitarias - DOPO/` — 9 slides on Unit Testing in Java (JUnit + BlueJ) → `PruebasUnitarias-presentation.html`
@@ -23,8 +23,9 @@ Nine slide decks, each in its own folder, with one built presentation per deck i
 - `Diseno Astah - MYSD/` — 17 slides, Unit 5 design with Astah (Empresa comercializadora) → `DisenoMYSD-presentation.html`
 - `Diseno Astah - DOPO/` — 22 slides, Unit 5 design with Astah (Batalla N) → `DisenoDOPO-presentation.html`
 - `Historia Java - DOPO/` — 19 slides, Unit 6 Java history, ecosystem and JDK installation → `HistoriaJava-presentation.html`
+- `POO - DOPO/` — 26 slides, Unit 7 object-oriented paradigm: pillars, relations, SOLID, design patterns → `POO-presentation.html`
 
-`diagrams/` holds the UML diagrams of Unit 5: `specs.py` declares every diagram with explicit coordinates (the layout students reproduce in Astah), `uml.py` renders them. The build runs it first and inlines `diagrams/out/<name>.frag.svg` wherever a slide has `<!--eci:svg:<name>--><!--/eci:svg:<name>-->`. Light standalone copies (`out/<name>.svg`) go to the wiki with `python diagrams/specs.py --wiki ../software-foundations-eci/assets/diagramas`.
+`diagrams/` holds the UML diagrams of Units 5 and 7: `specs.py` declares every diagram with explicit coordinates (the layout students reproduce in Astah), `uml.py` renders them. The build runs it first and inlines `diagrams/out/<name>.frag.svg` wherever a slide has `<!--eci:svg:<name>--><!--/eci:svg:<name>-->`. Light standalone copies (`out/<name>.svg`) go to the wiki with `python diagrams/specs.py --wiki ../software-foundations-eci/assets/diagramas`.
 
 `index.html` is the GitHub Pages landing page linking to every deck.
 
@@ -88,6 +89,7 @@ Every slide follows the same skeleton:
 | Diseño MYSD | `dmysd` | `#04090f` | `#2dd4bf` (teal) | `#60a5fa` (blue) | `#f59e0b` (amber) |
 | Diseño DOPO | `ddopo` | `#07060f` | `#a78bfa` (violet) | `#f472b6` (pink) | `#34d399` (green) |
 | Historia Java | `java` | `#0b0807` (espresso) | `#f89820` (Java orange) | `#5b9bd5` (Java blue) | `#e0b27a` (cream) |
+| POO | `poo` | `#050b0a` | `#34d399` (emerald) | `#818cf8` (indigo) | `#fbbf24` (amber) |
 
 ECI institutional red `#e63323` is used for the brand and the progress bar on every deck.
 
