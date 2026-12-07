@@ -102,6 +102,15 @@ DECKS = [
         "theme":   "ddopo",
         "courses": ["DOPO"],
     },
+    {
+        "folder":  "Historia Java - DOPO",
+        "count":   19,
+        "output":  "HistoriaJava-presentation.html",
+        "title":   "Historia y Ecosistema Java — DOPO",
+        "short":   "Historia y Ecosistema Java",
+        "theme":   "java",
+        "courses": ["DOPO"],
+    },
 ]
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Inter:wght@300..900'
@@ -467,7 +476,7 @@ SHELL = '''<!DOCTYPE html>
 ACCENTS = {
     'cvs': '#58a6ff', 'oracle': '#00d4ff', 'postgres': '#4fc3f7',
     'junit': '#f89820', 'eclipse': '#f89820', 'vscode': '#2f9bff',
-    'dmysd': '#2dd4bf', 'ddopo': '#a78bfa',
+    'dmysd': '#2dd4bf', 'ddopo': '#a78bfa', 'java': '#f89820',
 }
 
 

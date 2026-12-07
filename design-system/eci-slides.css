@@ -39,6 +39,7 @@
 [data-deck="vscode"]   { --bg: #05070d; --bg-2: #0d1117; --a1: #2f9bff; --a2: #4fc3f7; --a3: #2ea44f; --g1: #2f9bff; --g2: #4fc3f7; --g3: #9be7ff; }
 [data-deck="dmysd"]    { --bg: #04090f; --bg-2: #0a1420; --a1: #2dd4bf; --a2: #60a5fa; --a3: #f59e0b; --g1: #2dd4bf; --g2: #38bdf8; --g3: #818cf8; }
 [data-deck="ddopo"]    { --bg: #07060f; --bg-2: #120f22; --a1: #a78bfa; --a2: #f472b6; --a3: #34d399; --g1: #a78bfa; --g2: #c084fc; --g3: #f472b6; }
+[data-deck="java"]     { --bg: #0b0807; --bg-2: #18110d; --a1: #f89820; --a2: #5b9bd5; --a3: #e0b27a; --g1: #f89820; --g2: #ffc46b; --g3: #5b9bd5; }
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }

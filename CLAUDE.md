@@ -12,7 +12,7 @@ Companion repository: [fis-eci/software-foundations-eci](https://github.com/fis-
 
 ## Repository Structure
 
-Eight slide decks, each in its own folder, with one built presentation per deck in the repo root:
+Nine slide decks, each in its own folder, with one built presentation per deck in the repo root:
 
 - `CVS - MYSD & DOPO/` — 16 slides on Version Control Systems (Git/GitHub) → `CVS-presentation.html`
 - `Pruebas Unitarias - DOPO/` — 9 slides on Unit Testing in Java (JUnit + BlueJ) → `PruebasUnitarias-presentation.html`
@@ -22,6 +22,7 @@ Eight slide decks, each in its own folder, with one built presentation per deck 
 - `Analisis Software VSC - DOPO/` — 12 slides on software analysis in VS Code → `Analisis-VSC-presentation.html`
 - `Diseno Astah - MYSD/` — 17 slides, Unit 5 design with Astah (Empresa comercializadora) → `DisenoMYSD-presentation.html`
 - `Diseno Astah - DOPO/` — 22 slides, Unit 5 design with Astah (Batalla N) → `DisenoDOPO-presentation.html`
+- `Historia Java - DOPO/` — 19 slides, Unit 6 Java history, ecosystem and JDK installation → `HistoriaJava-presentation.html`
 
 `diagrams/` holds the UML diagrams of Unit 5: `specs.py` declares every diagram with explicit coordinates (the layout students reproduce in Astah), `uml.py` renders them. The build runs it first and inlines `diagrams/out/<name>.frag.svg` wherever a slide has `<!--eci:svg:<name>--><!--/eci:svg:<name>-->`. Light standalone copies (`out/<name>.svg`) go to the wiki with `python diagrams/specs.py --wiki ../software-foundations-eci/assets/diagramas`.
 
@@ -86,6 +87,7 @@ Every slide follows the same skeleton:
 | Análisis VS Code | `vscode` | `#05070d` | `#2f9bff` (VS Code blue) | `#4fc3f7` (cyan) | `#2ea44f` (green) |
 | Diseño MYSD | `dmysd` | `#04090f` | `#2dd4bf` (teal) | `#60a5fa` (blue) | `#f59e0b` (amber) |
 | Diseño DOPO | `ddopo` | `#07060f` | `#a78bfa` (violet) | `#f472b6` (pink) | `#34d399` (green) |
+| Historia Java | `java` | `#0b0807` (espresso) | `#f89820` (Java orange) | `#5b9bd5` (Java blue) | `#e0b27a` (cream) |
 
 ECI institutional red `#e63323` is used for the brand and the progress bar on every deck.
 
