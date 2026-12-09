@@ -3729,6 +3729,9 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
 })();<\/script><!--/eci:head-->
 <style>
   .video { aspect-ratio: 16 / 9; width: 100%; }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .8s var(--ease), opacity .4s; }
+  .video:hover img { transform: scale(1.04); opacity: 1; }
+  .video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75)); }
   .video .play { z-index: 2; width: 82px; height: 82px; font-size: 28px; }
   .video .cap { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 10px; }
   .video .cap b { font-size: 15.5px; flex: 1; }
@@ -3745,10 +3748,11 @@ pre.textContent = JSON.stringify(uniq); document.body.appendChild(pre);
   <div class="head"><span class="kicker rv">S4 · Práctica guiada</span><h1 class="h1 sm" data-split>Instalación del JDK y <span class="grad">tu primer programa</span></h1></div>
   <div class="grid fill" style="grid-template-columns:1.3fr 1fr;gap:20px">
     <div class="col" style="gap:14px">
-      <div class="video rv-z">
+      <a class="video rv-z" href="https://youtu.be/mgAt8PrO4i0" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/mgAt8PrO4i0/hqdefault.jpg" alt="Historia y Ecosistema Java: instalación del JDK 21 y tu primer programa">
         <span class="play"><i class="fas fa-play"></i></span>
-        <span class="cap"><i class="fab fa-youtube"></i><b>Instalación del JDK 21 y primer programa en Java</b><small>Próximamente</small></span>
-      </div>
+        <span class="cap"><i class="fab fa-youtube"></i><b>Instalación del JDK 21 y tu primer programa</b><small>Ver en YouTube</small></span>
+      </a>
       <div class="tags rv">
         <span class="tag"><i class="fab fa-java"></i>Eclipse Temurin 21</span>
         <span class="tag" style="--c:var(--a2)"><i class="fas fa-terminal"></i>javac · java · javap</span>
