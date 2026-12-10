@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/Licencia-Apache%202.0-blue.svg)](./LICENSE)
 [![HTML](https://img.shields.io/badge/Tecnología-HTML%20%2B%20CSS-orange.svg)](.)
-[![Slides](https://img.shields.io/badge/Diapositivas-159%20slides-blue.svg)](.)
+[![Slides](https://img.shields.io/badge/Diapositivas-162%20slides-blue.svg)](.)
 [![Institución](https://img.shields.io/badge/ECI-Julio%20Garavito-red.svg)](https://www.escuelaing.edu.co)
 
 <br/>
@@ -34,14 +34,14 @@ Este repositorio genera **10 presentaciones de una sola página** (archivos `.ht
 
 | # | Archivo | Tema | Slides | Cursos |
 |---|---------|------|:------:|--------|
-| 1 | [`CVS-presentation.html`](./CVS-presentation.html) | Control de Versiones con Git & GitHub | 16 | MYSD & DOPO |
+| 1 | [`CVS-presentation.html`](./CVS-presentation.html) | Control de Versiones con Git & GitHub | 17 | MYSD & DOPO |
 | 2 | [`PruebasUnitarias-presentation.html`](./PruebasUnitarias-presentation.html) | Pruebas Unitarias en Java (JUnit + BlueJ) | 9 | DOPO |
 | 3 | [`OracleSQL-presentation.html`](./OracleSQL-presentation.html) | Entornos Oracle SQL Developer | 11 | MYSD |
 | 4 | [`SQL-PostgreVSC-presentation.html`](./SQL-PostgreVSC-presentation.html) | PostgreSQL en VS Code | 12 | MYSD |
 | 5 | [`Analisis-Eclipse-presentation.html`](./Analisis-Eclipse-presentation.html) | Análisis de Software en Eclipse IDE | 15 | DOPO |
 | 6 | [`Analisis-VSC-presentation.html`](./Analisis-VSC-presentation.html) | Análisis de Software en VS Code | 12 | DOPO |
-| 7 | [`DisenoMYSD-presentation.html`](./DisenoMYSD-presentation.html) | Diseño con Astah · Empresa comercializadora | 17 | MYSD |
-| 8 | [`DisenoDOPO-presentation.html`](./DisenoDOPO-presentation.html) | Diseño con Astah · Batalla N | 22 | DOPO |
+| 7 | [`DisenoMYSD-presentation.html`](./DisenoMYSD-presentation.html) | Diseño con Astah · Empresa comercializadora | 18 | MYSD |
+| 8 | [`DisenoDOPO-presentation.html`](./DisenoDOPO-presentation.html) | Diseño con Astah · Batalla N | 23 | DOPO |
 | 9 | [`HistoriaJava-presentation.html`](./HistoriaJava-presentation.html) | Historia y Ecosistema Java | 19 | DOPO |
 | 10 | [`POO-presentation.html`](./POO-presentation.html) | Paradigma Orientado a Objetos | 26 | DOPO |
 
@@ -123,7 +123,7 @@ Puedes enlazar una diapositiva concreta agregando `#n` a la URL (por ejemplo, `C
 ```
 software-foundations-eci-slides/
 │
-├── 📁 CVS - MYSD & DOPO/                    # Fuentes: 16 diapositivas de Control de Versiones
+├── 📁 CVS - MYSD & DOPO/                    # Fuentes: 17 diapositivas de Control de Versiones
 │   ├── 1-slide.html  →  16-slide.html
 │   └── ...
 │
@@ -154,8 +154,8 @@ software-foundations-eci-slides/
 ├── 📄 Analisis-Eclipse-presentation.html    # ✅ Presentación auto-contenida (generada)
 ├── 📄 Analisis-VSC-presentation.html        # ✅ Presentación auto-contenida (generada)
 │
-├── 📁 Diseno Astah - MYSD/                 # Fuentes: 17 diapositivas de Diseño con Astah (MYSD)
-├── 📁 Diseno Astah - DOPO/                 # Fuentes: 22 diapositivas de Diseño con Astah (DOPO)
+├── 📁 Diseno Astah - MYSD/                 # Fuentes: 18 diapositivas de Diseño con Astah (MYSD)
+├── 📁 Diseno Astah - DOPO/                 # Fuentes: 23 diapositivas de Diseño con Astah (DOPO)
 ├── 📁 Historia Java - DOPO/                # Fuentes: 19 diapositivas de Historia y Ecosistema Java (DOPO)
 ├── 📁 POO - DOPO/                          # Fuentes: 26 diapositivas de Paradigma Orientado a Objetos (DOPO)
 ├── 📐 diagrams/                            # Diagramas UML (Unidades 5 y 7): specs.py (fuente) → out/*.svg

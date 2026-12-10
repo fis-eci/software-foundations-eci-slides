@@ -32,7 +32,7 @@ AUTHOR = 'Andersson David Sánchez Méndez'
 DECKS = [
     {
         "folder":  "CVS - MYSD & DOPO",
-        "count":   16,
+        "count":   17,
         "output":  "CVS-presentation.html",
         "title":   "Control de Versiones — MYSD & DOPO",
         "short":   "Control de Versiones",
@@ -86,7 +86,7 @@ DECKS = [
     },
     {
         "folder":  "Diseno Astah - MYSD",
-        "count":   17,
+        "count":   18,
         "output":  "DisenoMYSD-presentation.html",
         "title":   "Diseño con Astah — MYSD",
         "short":   "Diseño con Astah · MYSD",
@@ -95,7 +95,7 @@ DECKS = [
     },
     {
         "folder":  "Diseno Astah - DOPO",
-        "count":   22,
+        "count":   23,
         "output":  "DisenoDOPO-presentation.html",
         "title":   "Diseño con Astah — DOPO",
         "short":   "Diseño con Astah · DOPO",

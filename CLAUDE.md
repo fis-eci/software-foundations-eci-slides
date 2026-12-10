@@ -14,14 +14,14 @@ Companion repository: [fis-eci/software-foundations-eci](https://github.com/fis-
 
 Ten slide decks, each in its own folder, with one built presentation per deck in the repo root:
 
-- `CVS - MYSD & DOPO/` — 16 slides on Version Control Systems (Git/GitHub) → `CVS-presentation.html`
+- `CVS - MYSD & DOPO/` — 17 slides on Version Control Systems (Git/GitHub) → `CVS-presentation.html`
 - `Pruebas Unitarias - DOPO/` — 9 slides on Unit Testing in Java (JUnit + BlueJ) → `PruebasUnitarias-presentation.html`
 - `Oracle SQL Developer - MYSD/` — 11 slides on Oracle SQL environments (server vs. local) → `OracleSQL-presentation.html`
 - `PostgreSQL VSC - MYSD/` — 12 slides on PostgreSQL in VS Code → `SQL-PostgreVSC-presentation.html`
 - `Analisis Software Eclipse - DOPO/` — 15 slides on software analysis in Eclipse → `Analisis-Eclipse-presentation.html`
 - `Analisis Software VSC - DOPO/` — 12 slides on software analysis in VS Code → `Analisis-VSC-presentation.html`
-- `Diseno Astah - MYSD/` — 17 slides, Unit 5 design with Astah (Empresa comercializadora) → `DisenoMYSD-presentation.html`
-- `Diseno Astah - DOPO/` — 22 slides, Unit 5 design with Astah (Batalla N) → `DisenoDOPO-presentation.html`
+- `Diseno Astah - MYSD/` — 18 slides, Unit 5 design with Astah (Empresa comercializadora) → `DisenoMYSD-presentation.html`
+- `Diseno Astah - DOPO/` — 23 slides, Unit 5 design with Astah (Batalla N) → `DisenoDOPO-presentation.html`
 - `Historia Java - DOPO/` — 19 slides, Unit 6 Java history, ecosystem and JDK installation → `HistoriaJava-presentation.html`
 - `POO - DOPO/` — 26 slides, Unit 7 object-oriented paradigm: pillars, relations, SOLID, design patterns → `POO-presentation.html`
 
