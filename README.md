@@ -201,7 +201,7 @@ Los diagramas y el código usan **notación en inglés** por defecto (la prosa s
 python tools/sync.py   # diagramas ES/EN + presentaciones + verificación de la wiki + copias -EN.asta
 ```
 
-Las notas de texto enriquecido de los diagramas de secuencia solo se pueden editar con Astah abierto: `sync.py` las deja en un archivo `.pending.json` y la skill `.claude/skills/sync-diagrams` explica cómo un agente las recrea con el servidor MCP de Astah (Astah Copilot).
+Las notas de texto enriquecido de los diagramas de secuencia (L,P,A) no se pueden reescribir: la herramienta las recrea en su misma posición, color y anclaje. Si Astah rechazara algún paso, `sync.py` las deja en un archivo `.pending.json` y la skill `.claude/skills/sync-diagrams` explica cómo un agente las recrea con el servidor MCP de Astah (Astah Copilot).
 
 Para revisar el diseño de una diapositiva abre `N-slide.html#static` (sin animaciones) o `N-slide.html#static-qa`, que añade al DOM un reporte (`#qa-report`) con elementos desbordados o recortados.
 

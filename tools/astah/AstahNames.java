@@ -13,6 +13,7 @@ import com.change_vision.jude.api.inf.presentation.INodePresentation;
 import com.change_vision.jude.api.inf.presentation.IPresentation;
 import com.change_vision.jude.api.inf.project.ProjectAccessor;
 
+import java.awt.geom.Point2D;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
@@ -32,11 +33,12 @@ import java.util.Map;
  *                                          message return variable and guard
  *   apply project.asta map.tsv out.asta    copies the project and applies "id TAB new text" to it
  *
- * Rich-text notes (the red L,P,A notes of the sequence diagrams) cannot be relabelled nor re-anchored in
- * standalone mode: apply deletes them and prints a "PENDING" line (diagram, anchor target, position, size,
- * colour, translated text) so that an agent can recreate them inside Astah through the Astah Copilot MCP
- * server (createNoteForPresentation on the lifeline in "anchorTo" + setPresentationColor). Astah does not let
- * any API move a note inside a sequence diagram, so the note stays right above that lifeline.
+ * Rich-text notes (the red L,P,A notes of the sequence diagrams) cannot be relabelled, and no API can move a
+ * note inside a sequence diagram. apply therefore deletes each one and creates a plain note with the translated
+ * text at the same position, with the same fill colour and anchored to the same element (message 1 when the
+ * original hangs from a message). If any of those steps is refused it prints a "PENDING" line (diagram, anchor
+ * lifeline, position, colour, text) so that an agent can recreate the note inside Astah through the Astah
+ * Copilot MCP server (see .claude/skills/sync-diagrams).
  *
  * tools/astah/astah_notation.py builds the map with diagrams/notation.py, so the slides, the wiki and the
  * .asta files share one dictionary.
@@ -95,24 +97,25 @@ public class AstahNames {
         }
     }
 
-    static String pendingNote(ProjectAccessor pa, IDiagram d, INodePresentation old, String text) throws Exception {
+    /** Recreates a rich-text note as a plain one; returns null on success or a PENDING line for the agent. */
+    static String recreateNote(ProjectAccessor pa, IDiagram d, INodePresentation old, String text) throws Exception {
         BasicDiagramEditor ed;
         if (d instanceof ISequenceDiagram) ed = pa.getDiagramEditorFactory().getSequenceDiagramEditor();
         else if (d instanceof IClassDiagram) ed = pa.getDiagramEditorFactory().getClassDiagramEditor();
         else if (d instanceof IUseCaseDiagram) ed = pa.getDiagramEditorFactory().getUseCaseDiagramEditor();
         else throw new IllegalStateException("unsupported diagram " + d.getClass().getSimpleName());
         ed.setDiagram(d);
-        List<String> targets = new ArrayList<>();
+        List<IPresentation> anchors = new ArrayList<>();
         for (IPresentation q : d.getPresentations()) {
             if (q instanceof ILinkPresentation && "NoteAnchor".equals(q.getType())) {
                 ILinkPresentation l = (ILinkPresentation) q;
-                if (l.getSource() == old && l.getTarget() != null) targets.add(l.getTarget().getID());
-                else if (l.getTarget() == old && l.getSource() != null) targets.add(l.getSource().getID());
+                if (l.getSource() == old && l.getTarget() != null) anchors.add(l.getTarget());
+                else if (l.getTarget() == old && l.getSource() != null) anchors.add(l.getSource());
             }
         }
-        if (targets.isEmpty() && d instanceof ISequenceDiagram) {
-            // anchored to a message (a link): the L,P,A note hangs from message 1, the topmost message
-            ILinkPresentation first = null;
+        ILinkPresentation first = null;
+        if (anchors.isEmpty() && d instanceof ISequenceDiagram) {
+            // anchored to a message (the API does not return link ends): the L,P,A note hangs from message 1
             double top = Double.MAX_VALUE;
             for (IPresentation q : d.getPresentations()) {
                 if (q instanceof ILinkPresentation && "Message".equals(q.getType())) {
@@ -120,24 +123,31 @@ public class AstahNames {
                     if (y < top) { top = y; first = (ILinkPresentation) q; }
                 }
             }
-            // the Astah Copilot MCP anchors notes to nodes only: use the activation that receives message 1
-            // the lifeline that owns that activation is the node the note is attached to
-            if (first != null && first.getTarget() != null) {
-                INodePresentation act = first.getTarget();
-                targets.add(act.getParent() != null ? act.getParent().getID() : act.getID());
-            } else if (first != null) {
-                targets.add(first.getID());
-            }
+            if (first != null) anchors.add(first);
         }
         Object fill = old.getProperties().get("fill.color");
-        String line = "PENDING\t" + d.getId() + "\t" + clean(d.getName()) + "\t" + String.join(",", targets) + "\t"
-                + old.getLocation().getX() + "\t" + old.getLocation().getY() + "\t" + (fill == null ? "" : fill) + "\t" + clean(text);
+        Point2D at = old.getLocation();
         ed.deletePresentation(old);
-        return line;
+        try {
+            INodePresentation note = ed.createNote(text, new Point2D.Double(at.getX(), at.getY()));
+            if (fill != null) note.setProperty("fill.color", String.valueOf(fill));
+            for (IPresentation t : anchors) ed.createNoteAnchor(note, t);
+            return null;
+        } catch (Exception ex) {
+            String lifeline = "";
+            if (first != null && first.getTarget() != null) {
+                INodePresentation act = first.getTarget();
+                lifeline = act.getParent() != null ? act.getParent().getID() : act.getID();
+            } else if (!anchors.isEmpty()) {
+                lifeline = anchors.get(0).getID();
+            }
+            return "PENDING	" + d.getId() + "	" + clean(d.getName()) + "	" + lifeline + "	" + at.getX() + "	"
+                    + at.getY() + "	" + (fill == null ? "" : fill) + "	" + clean(text);
+        }
     }
 
     static void apply(ProjectAccessor pa, Map<String, String> map) throws Exception {
-        int named = 0, texts = 0, notes = 0;
+        int named = 0, texts = 0, notes = 0, recreated = 0;
         List<String> pending = new ArrayList<>();
         TransactionManager.beginTransaction();
         try {
@@ -157,14 +167,15 @@ public class AstahNames {
                 if (v != null && !v.equals(o.getGuard())) { o.setGuard(v); texts++; }
             }
             for (INamedElement e : pa.findElements(IDiagram.class)) {
-                for (IPresentation p : ((IDiagram) e).getPresentations()) {
+                for (IPresentation p : ((IDiagram) e).getPresentations().clone()) {
                     String v = map.get(p.getID());
                     if (v == null || !"Note".equals(p.getType()) || v.equals(p.getLabel())) continue;
                     try {
                         p.setLabel(v);
                         notes++;
                     } catch (Exception ex) {
-                        pending.add(pendingNote(pa, (IDiagram) e, (INodePresentation) p, v));
+                        String left = recreateNote(pa, (IDiagram) e, (INodePresentation) p, v);
+                        if (left == null) recreated++; else pending.add(left);
                     }
                 }
             }
@@ -175,7 +186,7 @@ public class AstahNames {
         }
         for (String p : pending) System.out.println(p);
         System.out.println("renamed " + named + " elements, " + texts + " message/guard texts and " + notes
-                + " notes; " + pending.size() + " rich-text notes pending for the agent");
+                + " notes; " + recreated + " rich-text notes recreated, " + pending.size() + " pending for the agent");
     }
 
     public static void main(String[] args) throws Exception {

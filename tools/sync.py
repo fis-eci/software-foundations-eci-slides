@@ -13,8 +13,8 @@ sync.py — one command after editing a diagram (diagrams/specs.py) or the notat
     python tools/sync.py --no-asta       # skip the Astah step (no Astah installed)
     python tools/sync.py --wiki <path>   # wiki checkout (default: ../software-foundations-eci)
 
-The rich-text notes of the sequence diagrams cannot be edited without the Astah GUI: when the Astah step
-leaves notes pending it prints the JSON file to hand to an agent with the Astah Copilot MCP server
+Rich-text notes (L,P,A notes of the sequence diagrams) are recreated in place by the Astah step; if Astah refuses
+any of them, the step prints a JSON file to hand to an agent with the Astah Copilot MCP server
 (see .claude/skills/sync-diagrams/SKILL.md). Commit and push both repositories afterwards.
 """
 import argparse
