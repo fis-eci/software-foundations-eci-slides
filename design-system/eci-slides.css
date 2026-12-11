@@ -156,6 +156,11 @@ body.slide {
   border: 1px solid var(--line-2); color: var(--text-2);
 }
 .foot-num { font-family: var(--mono); font-size: 12.5px; color: var(--text-2); letter-spacing: .04em; }
+/* Notation of diagrams and code: English by default (html[data-notation]) */
+.foot-nt { font: 600 11px var(--font); letter-spacing: .06em; padding: 3px 9px; border-radius: 6px; cursor: pointer;
+  color: var(--text-2); background: transparent; border: 1px solid var(--line-2); }
+.foot-nt:hover { color: var(--text); border-color: var(--a1); }
+html:not([data-notation="es"]) .nt-es, html[data-notation="es"] .nt-en { display: none !important; }
 .foot-num b { color: var(--text); font-weight: 600; }
 .foot-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .06); }
 .foot-bar::before {

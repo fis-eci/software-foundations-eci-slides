@@ -122,8 +122,52 @@
     })(t0);
   }
 
+  /* Notation of diagrams and code: English by default, Spanish on demand (button in the footer or key N).
+     Diagrams come in both versions (.nt-en / .nt-es); code identifiers are translated with the per-slide
+     map that build_presentations.py writes into #eci-nt (comments and strings are never touched). */
+  function notation() {
+    var KEY = 'eci-notation', el = document.getElementById('eci-nt');
+    var map = el ? JSON.parse(el.textContent) : {}, items = [];
+    var TOK = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ_][A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_]*/g;
+    function get() { var h = location.hash; if (/nt-es/.test(h)) return 'es'; if (/nt-en/.test(h)) return 'en';
+      try { return localStorage.getItem(KEY) || 'en'; } catch (e) { return 'en'; } }
+    function tr(s) {
+      return s.split(/("[^"\n]*")/).map(function (p) {
+        return p.charAt(0) === '"' ? p : p.replace(TOK, function (t) { return map.hasOwnProperty(t) ? map[t] : t; });
+      }).join('');
+    }
+    if (Object.keys(map).length) {
+      document.querySelectorAll('pre, code, .nt').forEach(function (box) {
+        if (box.tagName === 'CODE' && box.closest('pre')) return;
+        if (box.tagName === 'CODE' && /\s/.test(box.textContent.trim()) && box.textContent.indexOf('(') < 0) return;
+        var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) {
+          if (n.parentElement && n.parentElement.closest('.c, .s')) continue;
+          if (tr(n.nodeValue) !== n.nodeValue) items.push({ node: n, es: n.nodeValue, en: tr(n.nodeValue) });
+        }
+      });
+    }
+    var has = items.length || document.querySelector('.nt-en');
+    function apply(mode) {
+      root.setAttribute('data-notation', mode);
+      items.forEach(function (it) { it.node.nodeValue = mode === 'es' ? it.es : it.en; });
+      document.querySelectorAll('.foot-nt').forEach(function (b) {
+        b.hidden = !has; b.textContent = mode === 'es' ? 'Notación: ES' : 'Notación: EN';
+      });
+    }
+    function toggle() {
+      var next = root.getAttribute('data-notation') === 'es' ? 'en' : 'es';
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      apply(next);
+    }
+    document.querySelectorAll('.foot-nt').forEach(function (b) { b.addEventListener('click', toggle); });
+    document.addEventListener('keydown', function (e) { if ((e.key === 'n' || e.key === 'N') && has) toggle(); });
+    apply(get());
+  }
+
   ready(function () {
     if (isStatic) root.classList.add('static');
+    notation();
     document.querySelectorAll('[data-split]').forEach(splitWords);
     /* Stagger children of [data-stagger]; tag them for reveal */
     document.querySelectorAll('[data-stagger]').forEach(function (g) {

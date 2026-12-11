@@ -20,11 +20,15 @@ Two steps, run from the repository root:
    (one per entry in DECKS) with transitions, overview grid and navigation.
 """
 
+import html
+import json
 import os
 import re
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(REPO_ROOT, 'diagrams'))
+import notation  # noqa: E402  (Spanish -> English notation dictionary)
 DS_DIR = os.path.join(REPO_ROOT, 'design-system')
 
 AUTHOR = 'Andersson David Sánchez Méndez'
@@ -171,8 +175,30 @@ def load_design_system() -> dict:
 
 
 def diagram(name: str) -> str:
-    """Generated UML diagram markup (see diagrams/specs.py)."""
-    return read(os.path.join(REPO_ROOT, 'diagrams', 'out', name + '.frag.svg')).strip()
+    """Generated UML diagram markup (see diagrams/specs.py) in both notations: English (default) and Spanish."""
+    es = read(os.path.join(REPO_ROOT, 'diagrams', 'out', name + '.frag.svg')).strip()
+    en = read(os.path.join(REPO_ROOT, 'diagrams', 'out', 'en', name + '.frag.svg')).strip()
+    return (en.replace('<svg class="uml"', '<svg class="uml nt-en"', 1)
+            + es.replace('<svg class="uml"', '<svg class="uml nt-es"', 1))
+
+
+def notation_map(html_text: str) -> dict:
+    """Spanish -> English identifiers used by the code of one slide (pre, inline code, .nt); comments and
+    strings are excluded. Read by design-system/eci-slides.js to switch the notation at run time."""
+    body = re.sub(r'<!--eci:(head|frame|logo|svg:[\w.-]+)-->.*?<!--/eci:\1-->', '', html_text, flags=re.S)
+    chunks = re.findall(r'<pre\b[^>]*>(.*?)</pre>', body, re.S)
+    chunks += [c for c in re.findall(r'<code\b[^>]*>(.*?)</code>', body, re.S)
+               if not re.search(r'\s', c.strip()) or '(' in c]
+    chunks += re.findall(r'<span class="nt">(.*?)</span>', body, re.S)
+    found = {}
+    for c in chunks:
+        c = re.sub(r'<span class="[cs]">.*?</span>', '', c, flags=re.S)
+        c = re.sub(r'"[^"\n]*"', '', html.unescape(re.sub(r'<[^>]+>', '', c)))
+        for t in notation.TOKEN.findall(c):
+            en = notation.token(t)
+            if en != t:
+                found[t] = en
+    return found
 
 
 def frame_html(ds: dict, deck: dict, n: int) -> str:
@@ -190,7 +216,9 @@ def frame_html(ds: dict, deck: dict, n: int) -> str:
         f'<div class="foot-l"><span class="foot-author">{AUTHOR}</span><span class="dot"></span>'
         f'<span class="foot-course">{courses}</span><span class="dot"></span>'
         f'<span>{deck["short"]}</span></div>'
-        f'<div class="foot-r"><span class="foot-num"><b>{n:02d}</b> / {total:02d}</span></div>'
+        '<div class="foot-r"><button type="button" class="foot-nt" hidden '
+        'title="Notación de diagramas y código: inglés / español (tecla N)">Notación: EN</button>'
+        f'<span class="foot-num"><b>{n:02d}</b> / {total:02d}</span></div>'
         '<div class="foot-bar"></div></footer>'
     )
 
@@ -206,7 +234,10 @@ def sync_deck(ds: dict, deck: dict) -> int:
     for n in range(1, deck['count'] + 1):
         path = os.path.join(folder, f'{n}-slide.html')
         raw = read(path)
-        out = fill_marker(raw, 'head', ds['head'])
+        nt = notation_map(raw)
+        head = ds['head'] + ('<script type="application/json" id="eci-nt">%s</script>'
+                             % json.dumps(nt, ensure_ascii=False, sort_keys=True) if nt else '')
+        out = fill_marker(raw, 'head', head)
         out = fill_marker(out, 'frame', frame_html(ds, deck, n))
         out = fill_marker(out, 'logo', ds['logo'])
         out = re.sub(r'(<body\b[^>]*\bdata-deck=")[^"]*(")', r'\g<1>%s\2' % deck['theme'], out)

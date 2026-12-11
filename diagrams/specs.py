@@ -888,20 +888,36 @@ def build_all():
     poo_capas()
 
 
-if __name__ == '__main__':
-    here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, 'out')
-    os.makedirs(out, exist_ok=True)
+def write_all(out, translate=None):
+    """Render every diagram into `out` (.frag.svg for the slides, .svg standalone for the wiki).
+    With `translate`, boxes are measured and texts written in English notation."""
+    import uml
+    import notation
+    uml.TR = translate
+    D.clear()
     build_all()
+    os.makedirs(out, exist_ok=True)
     for name, d in D.items():
         m = d.markup()
+        if translate:
+            m = notation.tr_svg(m)
         with open(os.path.join(out, name + '.frag.svg'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(m)
         with open(os.path.join(out, name + '.svg'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(standalone(m))
-    print('%d diagrams written to %s' % (len(D), out))
-    if '--wiki' in sys.argv:
-        dest = sys.argv[sys.argv.index('--wiki') + 1]
+    uml.TR = None
+    return len(D)
+
+
+if __name__ == '__main__':
+    import notation
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, 'out')
+    n = write_all(out)                                  # Spanish notation (original)
+    write_all(os.path.join(out, 'en'), notation.tr)    # English notation (default in slides and wiki)
+    print('%d diagrams written to %s (es) and %s (en)' % (n, out, os.path.join(out, 'en')))
+    if '--wiki' in sys.argv:                           # kept for compatibility: the wiki now loads them
+        dest = sys.argv[sys.argv.index('--wiki') + 1]  # from the slides site, so no copy is needed
         os.makedirs(dest, exist_ok=True)
         for name in D:
             shutil.copy(os.path.join(out, name + '.svg'), os.path.join(dest, name + '.svg'))

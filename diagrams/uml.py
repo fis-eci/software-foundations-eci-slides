@@ -26,7 +26,14 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+# Optional translator for the displayed text (set by specs.py --lang en). Widths are measured on the
+# translated text so that boxes fit the English notation.
+TR = None
+
+
 def text_w(s, fs, w=MONO_W):
+    if TR:
+        s = TR(s)
     return len(s.lstrip('*_^')) * fs * w
 
 
@@ -200,6 +207,8 @@ class Diagram:
         """Modelo Mini table: 'Nombre (c1, c2, …)'. cols: (text, flag) with flag 'pk' (red underline),
         'uk' (blue dashed underline) or ''; a trailing '!' in the text marks a nullable column."""
         cw = FS * MONO_W
+        if TR:                                   # underlines are positioned on the displayed (translated) text
+            name, cols = TR(name), [(TR(c), f) for c, f in cols]
         line = name + ' (' + ', '.join(c for c, _ in cols) + ')'
         w = len(line) * cw + 2 * PAD + 4
         h = 34
@@ -397,7 +406,7 @@ class Diagram:
                 continue
             ma = re.search(r'text-anchor="(\w+)"', attrs)
             x, y, anc, t = float(mx.group(1)), float(my.group(1)), ma.group(1) if ma else 'start', html.unescape(m.group(2))
-            w = len(t) * 7.4
+            w = len(TR(t) if TR else t) * 7.4
             l = x - w if anc == 'end' else (x - w / 2 if anc == 'middle' else x)
             xs += [l, l + w]; ys += [y - 13, y + 4]
         if not xs:

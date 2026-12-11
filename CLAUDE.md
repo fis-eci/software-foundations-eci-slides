@@ -25,7 +25,11 @@ Ten slide decks, each in its own folder, with one built presentation per deck in
 - `Historia Java - DOPO/` — 19 slides, Unit 6 Java history, ecosystem and JDK installation → `HistoriaJava-presentation.html`
 - `POO - DOPO/` — 26 slides, Unit 7 object-oriented paradigm: pillars, relations, SOLID, design patterns → `POO-presentation.html`
 
-`diagrams/` holds the UML diagrams of Units 5 and 7: `specs.py` declares every diagram with explicit coordinates (the layout students reproduce in Astah), `uml.py` renders them. The build runs it first and inlines `diagrams/out/<name>.frag.svg` wherever a slide has `<!--eci:svg:<name>--><!--/eci:svg:<name>-->`. Light standalone copies (`out/<name>.svg`) go to the wiki with `python diagrams/specs.py --wiki ../software-foundations-eci/assets/diagramas`.
+`diagrams/` holds the UML diagrams of Units 5 and 7: `specs.py` declares every diagram with explicit coordinates (the layout students reproduce in Astah), `uml.py` renders them. The build runs it first and inlines `diagrams/out/<name>.frag.svg` wherever a slide has `<!--eci:svg:<name>--><!--/eci:svg:<name>-->`. The light standalone copies (`out/<name>.svg`, `out/en/<name>.svg`) are what the wiki shows, served from this repository's GitHub Pages site.
+
+**English notation.** Diagrams and code use English identifiers by default; prose stays in Spanish. `diagrams/i18n/notation-en.json` is the single dictionary (phrases > identifiers > words of camelCase/snake_case names; quoted text, comments and strings are never translated), applied by `diagrams/notation.py`. `specs.py` writes `out/` (Spanish) and `out/en/` (English); the build inlines both (`.nt-en`/`.nt-es`) and writes a per-slide code map into `<script id="eci-nt">`; `eci-slides.js` swaps them with the footer button **Notación** or the `N` key (`#static-qa-nt-es` forces Spanish for QA). Code identifiers inside slide titles go in `<span class="nt">`. The wiki loads the SVGs and the dictionary from this site (`_includes/eci-notation.html`).
+
+**Changing a diagram:** edit `diagrams/specs.py` (and the Spanish `.asta` in the wiki), add any new Spanish identifier to the dictionary, then run `python tools/sync.py` (diagrams, build, wiki check, `-EN.asta` copies via `tools/astah/astah_notation.py` and the Astah API). Rich-text notes it cannot edit are recreated by an agent with the Astah MCP server: see `.claude/skills/sync-diagrams/SKILL.md`.
 
 `index.html` is the GitHub Pages landing page linking to every deck.
 

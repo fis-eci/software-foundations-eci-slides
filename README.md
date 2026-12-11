@@ -158,7 +158,9 @@ software-foundations-eci-slides/
 ├── 📁 Diseno Astah - DOPO/                 # Fuentes: 23 diapositivas de Diseño con Astah (DOPO)
 ├── 📁 Historia Java - DOPO/                # Fuentes: 19 diapositivas de Historia y Ecosistema Java (DOPO)
 ├── 📁 POO - DOPO/                          # Fuentes: 26 diapositivas de Paradigma Orientado a Objetos (DOPO)
-├── 📐 diagrams/                            # Diagramas UML (Unidades 5 y 7): specs.py (fuente) → out/*.svg
+├── 📐 diagrams/                            # Diagramas UML (Unidades 5 y 7): specs.py (fuente) → out/ (ES) y out/en/ (EN)
+│   └── i18n/notation-en.json                # Diccionario de notación ES → EN (diagramas, código y .asta)
+├── 🛠️ tools/                               # sync.py (un comando tras cambiar un diagrama) y astah/ (copias EN .asta)
 │
 ├── 🎨 design-system/                        # Fuente única del diseño
 │   ├── eci-slides.css                       # Tokens, componentes, temas por mazo y animaciones
@@ -180,7 +182,7 @@ software-foundations-eci-slides/
 
 El script `build_presentations.py` implementa las siguientes etapas:
 
-0. **Genera** los diagramas UML (`diagrams/specs.py` → `diagrams/out/`) y los incrusta donde haya marcadores `<!--eci:svg:nombre-->`.
+0. **Genera** los diagramas UML (`diagrams/specs.py` → `diagrams/out/` en español y `diagrams/out/en/` con notación en inglés) y los incrusta, en ambas versiones, donde haya marcadores `<!--eci:svg:nombre-->`.
 1. **Sincroniza** el sistema de diseño (`design-system/`) dentro de cada diapositiva y de `index.html`: CSS, JS, logo, marco institucional y número de página.
 2. **Lee** las diapositivas en orden numérico (`1-slide.html`, `2-slide.html`, …).
 3. **Escapa** el HTML para incrustarlo en template literals de JavaScript (manejo especial de backticks, `</script>` y `${`).
@@ -188,6 +190,18 @@ El script `build_presentations.py` implementa las siguientes etapas:
 5. **Verifica** que el número de diapositivas incrustadas coincida con el esperado.
 
 Las presentaciones resultantes son archivos únicos; solo las fuentes (Google Fonts), los íconos (Font Awesome) y las miniaturas de video se cargan desde CDN.
+
+### Notación en inglés
+
+Los diagramas y el código usan **notación en inglés** por defecto (la prosa sigue en español). El botón **Notación: EN/ES** del pie de cada diapositiva (o la tecla `N`) muestra la notación original en español. Un único diccionario, `diagrams/i18n/notation-en.json`, alimenta las diapositivas, la wiki (que carga los SVG y el diccionario desde este sitio) y las copias `-EN.asta` de los proyectos de Astah.
+
+### Cambiar un diagrama
+
+```bash
+python tools/sync.py   # diagramas ES/EN + presentaciones + verificación de la wiki + copias -EN.asta
+```
+
+Las notas de texto enriquecido de los diagramas de secuencia solo se pueden editar con Astah abierto: `sync.py` las deja en un archivo `.pending.json` y la skill `.claude/skills/sync-diagrams` explica cómo un agente las recrea con el servidor MCP de Astah (Astah Copilot).
 
 Para revisar el diseño de una diapositiva abre `N-slide.html#static` (sin animaciones) o `N-slide.html#static-qa`, que añade al DOM un reporte (`#qa-report`) con elementos desbordados o recortados.
 
